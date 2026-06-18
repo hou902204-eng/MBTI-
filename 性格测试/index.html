@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>性格光谱 | Personality Test</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+  <div class="layout-container">
+    <!-- Main Content Area (70%) -->
+    <main class="main-content">
+      <header class="top-nav">
+        <h1 class="logo">光谱<span>.</span></h1>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+          <svg id="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon hidden"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </header>
+
+      <!-- Welcome View -->
+      <section id="welcome-view" class="view active glass-card welcome-container">
+        <h1 class="welcome-heading">MBTI 核心性格光谱测试</h1>
+        <div class="welcome-rules">
+          <div class="rule-item">
+            <span class="rule-icon">⏱</span>
+            <div class="rule-text"><strong>预计耗时：</strong> 约 5 - 8 分钟。</div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">💡</span>
+            <div class="rule-text"><strong>答题原则：</strong> 请遵循第一直觉作答，尽量避免选择‘中立’圆圈。</div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">🪐</span>
+            <div class="rule-text"><strong>真实至上：</strong> 请展现最真实的自己，而不是你‘期望中的自己’。</div>
+          </div>
+        </div>
+        <button id="start-test-btn" class="welcome-btn">开始测试</button>
+      </section>
+
+      <!-- Quiz View -->
+      <section id="quiz-view" class="view">
+
+        <div class="question-list" id="question-list-container">
+          <!-- Questions injected by JS -->
+        </div>
+        
+        <div class="action-footer" style="text-align: center; margin-top: 3rem; display: flex; gap: 1rem; justify-content: center;">
+          <button id="prev-page-btn" class="ghost-btn hidden" style="max-width: 150px;">上一页</button>
+          <button id="next-page-btn" class="ghost-btn" style="max-width: 300px;">下一页</button>
+        </div>
+      </section>
+
+      <!-- Result View -->
+      <section id="result-view" class="view">
+        <div class="result-main">
+          <h2 class="result-heading">您的专属特征</h2>
+          <p class="result-sub">基于您的选择，我们提取了您的性格核心色彩。</p>
+          <div id="traits-container" class="traits-grid">
+            <!-- Pills injected by JS -->
+          </div>
+          <div id="result-text-container" class="result-detail-text">
+            <!-- Dynamic text will be injected here -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sidebar (30%) -->
+    <aside class="sidebar">
+      <div id="quiz-sidebar" class="sidebar-content">
+        <div class="sidebar-art">
+          <div class="art-circle art-circle-1"></div>
+          <div class="art-circle art-circle-2"></div>
+          <div class="art-circle art-circle-3"></div>
+        </div>
+        <div class="sidebar-info">
+          <h3>性格光谱测试</h3>
+          <p class="sidebar-quote">"跟随你的直觉，没有对错之分。"</p>
+        </div>
+        
+        <div class="sidebar-progress top-progress-wrapper">
+          <div class="progress-text">进度 <span id="current-step-display">1</span> / <span id="total-step-display">60</span></div>
+          <div class="progress-bar-bg">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-sidebar" class="sidebar-content">
+        <div class="avatar-placeholder"></div>
+        <div class="personality-identity">
+          <h3 id="result-type" class="type-code"></h3>
+          <p id="result-title" class="type-title"></p>
+        </div>
+        <div class="sidebar-nav">
+          <ul id="result-nav-list">
+            <li><a href="#" class="nav-link active" data-tab="core">核心特质</a></li>
+            <li><a href="#" class="nav-link" data-tab="interpersonal">人际关系</a></li>
+            <li><a href="#" class="nav-link" data-tab="career">职业发展</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-footer">
+          <button id="retest-btn" class="ghost-btn">重新测试</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
